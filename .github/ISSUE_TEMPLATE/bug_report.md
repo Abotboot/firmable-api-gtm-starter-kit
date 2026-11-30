@@ -4,8 +4,8 @@ about: A recipe or the shared client behaves differently from its documentation
 labels: bug
 ---
 
-**Recipe and language**
-For example: account-qualification, TypeScript.
+**Folder, recipe and language**
+For example: gtm, account-qualification, TypeScript.
 
 **What you ran**
 The command, with the API key removed.

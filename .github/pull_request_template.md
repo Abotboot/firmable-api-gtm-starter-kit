@@ -2,6 +2,8 @@
 
 ## Checks
 
+Run from each folder you changed (`gtm`, `decisions`, `tech-intelligence` or `ai-adoption`).
+
 - [ ] Python tests pass: `pytest -q shared/python/tests recipes/*/python/tests`
 - [ ] TypeScript builds and tests pass: `npm run build && npm test`
 - [ ] Parity passes: `python tests/parity/run_parity.py`
