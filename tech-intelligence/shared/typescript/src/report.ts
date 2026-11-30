@@ -212,7 +212,7 @@ export class Report {
       `<title>${esc(this.title)}</title><style>${CSS}</style></head><body>` +
       `<header><div class="row"><div>${LOGO}<h1>${esc(this.title)}</h1></div><div class="meta">${meta}</div></div></header><main>` +
       this.sections.join("") +
-      "</main><footer>firmable-tech-intelligence. Results come from the Firmable API and the rules in this " +
+      "</main><footer>firmable-api-gtm-starter-kit/tech-intelligence. Results come from the Firmable API and the rules in this " +
       "recipe's configuration. Nothing in this report was written by a language model in this code.</footer>" + tail + "</body></html>\n";
   }
 }

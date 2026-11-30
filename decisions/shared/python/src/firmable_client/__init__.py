@@ -1,4 +1,4 @@
-"""Shared client and helpers for firmable-decisions recipes."""
+"""Shared client and helpers for the Decisions API examples in firmable-api-gtm-starter-kit."""
 from .budget import CreditBudget
 from .client import FirmableClient
 from .errors import (BudgetExceededError, ConfigError, FirmableError, InputError,

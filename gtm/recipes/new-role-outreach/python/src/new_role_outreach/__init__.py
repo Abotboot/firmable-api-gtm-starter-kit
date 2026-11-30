@@ -1,1 +1,1 @@
-"""New role outreach recipe for gtm-starter-kit."""
+"""New role outreach recipe in the gtm folder of firmable-api-gtm-starter-kit."""

@@ -1,1 +1,1 @@
-"""crm-enrichment recipe for gtm-starter-kit."""
+"""crm-enrichment recipe in the gtm folder of firmable-api-gtm-starter-kit."""

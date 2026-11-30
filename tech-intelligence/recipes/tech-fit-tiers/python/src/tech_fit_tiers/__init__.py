@@ -1,1 +1,1 @@
-"""Tech fit tiers recipe for firmable-tech-intelligence."""
+"""Tech fit tiers recipe in the tech-intelligence folder of firmable-api-gtm-starter-kit."""

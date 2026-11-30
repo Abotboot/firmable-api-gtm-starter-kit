@@ -1,1 +1,1 @@
-"""duplicate-account-review recipe for gtm-starter-kit."""
+"""duplicate-account-review recipe in the gtm folder of firmable-api-gtm-starter-kit."""

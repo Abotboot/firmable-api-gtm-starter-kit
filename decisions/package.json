@@ -1,7 +1,7 @@
 {
   "name": "firmable-decisions",
   "private": true,
-  "description": "Firmable firmable-decisions TypeScript examples. npm workspaces: the shared client and one package per recipe.",
+  "description": "Firmable Decisions API TypeScript examples. npm workspaces: the shared client and one package per recipe.",
   "workspaces": [
     "shared/typescript",
     "recipes/*/typescript"

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gtm-inbound-lead-router"
 version = "0.1.0"
-description = "gtm-starter-kit recipe: enrich and route an inbound lead from a work email or domain with explicit rules."
+description = "GTM recipe: enrich and route an inbound lead from a work email or domain with explicit rules."
 requires-python = ">=3.11"
 dependencies = ["firmable-gtm-client"]
 

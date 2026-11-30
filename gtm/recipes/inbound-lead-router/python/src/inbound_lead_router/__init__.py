@@ -1,1 +1,1 @@
-"""inbound-lead-router recipe for gtm-starter-kit."""
+"""inbound-lead-router recipe in the gtm folder of firmable-api-gtm-starter-kit."""

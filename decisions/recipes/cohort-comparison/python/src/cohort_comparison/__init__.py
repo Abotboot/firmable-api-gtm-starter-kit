@@ -1,1 +1,1 @@
-"""Cohort comparison recipe for firmable-decisions."""
+"""Cohort comparison recipe in the decisions folder of firmable-api-gtm-starter-kit."""

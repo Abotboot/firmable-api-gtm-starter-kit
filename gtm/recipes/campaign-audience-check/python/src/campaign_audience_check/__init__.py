@@ -1,1 +1,1 @@
-"""Campaign audience check recipe for gtm-starter-kit."""
+"""Campaign audience check recipe in the gtm folder of firmable-api-gtm-starter-kit."""

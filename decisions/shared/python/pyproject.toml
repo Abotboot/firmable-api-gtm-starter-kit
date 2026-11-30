@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "firmable-api-client"
 version = "0.1.0"
-description = "Shared Firmable REST client, credit budget, ledger, input and report helpers for firmable-decisions recipes."
+description = "Shared Firmable REST client, credit budget, ledger, input and report helpers for the Decisions API examples in firmable-api-gtm-starter-kit."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

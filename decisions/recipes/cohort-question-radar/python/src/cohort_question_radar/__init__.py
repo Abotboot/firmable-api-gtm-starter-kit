@@ -1,1 +1,1 @@
-"""Cohort question radar recipe for firmable-decisions."""
+"""Cohort question radar recipe in the decisions folder of firmable-api-gtm-starter-kit."""

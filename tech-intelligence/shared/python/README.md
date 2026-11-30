@@ -1,6 +1,6 @@
 # firmable-api-client (Python)
 
-The shared Python library behind every firmable-tech-intelligence recipe. It is not published to PyPI; recipes install it from this folder.
+The shared Python library behind every recipe in the `tech-intelligence` folder. It is not published to PyPI; recipes install it from this folder.
 
 | Module | What it does |
 | - | - |

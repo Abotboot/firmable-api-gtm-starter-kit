@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gtm-expansion-signals"
 version = "0.1.0"
-description = "gtm-starter-kit recipe: flag multinational, multi-site and local-team signals for land-and-expand."
+description = "GTM recipe: flag multinational, multi-site and local-team signals for land-and-expand."
 requires-python = ">=3.11"
 dependencies = ["firmable-gtm-client"]
 

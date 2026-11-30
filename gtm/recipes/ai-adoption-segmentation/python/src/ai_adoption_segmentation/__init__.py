@@ -1,1 +1,1 @@
-"""AI adoption segmentation recipe for gtm-starter-kit."""
+"""AI adoption segmentation recipe in the gtm folder of firmable-api-gtm-starter-kit."""

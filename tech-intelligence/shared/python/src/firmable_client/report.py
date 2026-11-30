@@ -255,7 +255,7 @@ class Report:
             f"<header><div class=\"row\"><div>{LOGO}<h1>{esc(self.title)}</h1></div>"
             f"<div class=\"meta\">{meta}</div></div></header><main>"
             + "".join(self.sections)
-            + "</main><footer>firmable-tech-intelligence. Results come from the Firmable API and the rules in this "
+            + "</main><footer>firmable-api-gtm-starter-kit/tech-intelligence. Results come from the Firmable API and the rules in this "
               "recipe's configuration. Nothing in this report was written by a language model in this code.</footer>"
             + tail + "</body></html>\n"
         )
