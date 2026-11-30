@@ -1,6 +1,7 @@
 name: CI
 
 # Runs offline: no API key, no network calls to Firmable. Tests use synthetic fixtures.
+# Each folder installs and tests on its own, because each ships its own copy of the shared client.
 on:
   push:
     branches: [main]
@@ -11,12 +12,16 @@ permissions:
 
 jobs:
   python:
-    name: Python ${{ matrix.python }}
+    name: ${{ matrix.folder }} / Python ${{ matrix.python }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        folder: [gtm, decisions, tech-intelligence, ai-adoption]
         python: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,25 +31,37 @@ jobs:
       - run: pytest -q shared/python/tests recipes/*/python/tests
 
   typescript:
-    name: Node ${{ matrix.node }}
+    name: ${{ matrix.folder }} / Node ${{ matrix.node }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        folder: [gtm, decisions, tech-intelligence, ai-adoption]
         node: ["22", "24"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+          cache-dependency-path: ${{ matrix.folder }}/package-lock.json
       - run: npm ci
       - run: npm run build
       - run: npm test
 
   parity-and-plan:
-    name: Parity and plan mode
+    name: ${{ matrix.folder }} / Parity and plan mode
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [gtm, decisions, tech-intelligence, ai-adoption]
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,6 +71,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: ${{ matrix.folder }}/package-lock.json
       - run: pip install -r requirements-dev.txt
       - run: npm ci
       - run: npm run build
