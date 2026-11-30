@@ -1,6 +1,6 @@
 # firmable-api-client (TypeScript)
 
-The shared TypeScript library behind every firmable-tech-intelligence recipe. It mirrors the Python library module for module and is linked to recipes through npm workspaces. It is not published to npm.
+The shared TypeScript library behind every recipe in the `tech-intelligence` folder. It mirrors the Python library module for module and is linked to recipes through npm workspaces. It is not published to npm.
 
 It uses Node's built-in `fetch` with `redirect: "manual"` and `AbortSignal.timeout`, and has no runtime dependencies.
 

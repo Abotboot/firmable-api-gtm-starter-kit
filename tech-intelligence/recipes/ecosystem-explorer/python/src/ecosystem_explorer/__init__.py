@@ -1,1 +1,1 @@
-"""Ecosystem explorer recipe for firmable-tech-intelligence."""
+"""Ecosystem explorer recipe in the tech-intelligence folder of firmable-api-gtm-starter-kit."""

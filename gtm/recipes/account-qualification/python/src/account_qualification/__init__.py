@@ -1,1 +1,1 @@
-"""Account qualification recipe for gtm-starter-kit."""
+"""Account qualification recipe in the gtm folder of firmable-api-gtm-starter-kit."""

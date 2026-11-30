@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gtm-duplicate-account-review"
 version = "0.1.0"
-description = "gtm-starter-kit recipe: duplicate-account-review."
+description = "GTM recipe: duplicate-account-review."
 requires-python = ">=3.11"
 dependencies = ["firmable-gtm-client"]
 

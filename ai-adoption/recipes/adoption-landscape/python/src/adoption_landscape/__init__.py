@@ -1,1 +1,1 @@
-"""AI adoption landscape recipe for firmable-ai-adoption."""
+"""AI adoption landscape recipe in the ai-adoption folder of firmable-api-gtm-starter-kit."""

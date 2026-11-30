@@ -1,1 +1,1 @@
-"""Account change monitor recipe for gtm-starter-kit."""
+"""Account change monitor recipe in the gtm folder of firmable-api-gtm-starter-kit."""

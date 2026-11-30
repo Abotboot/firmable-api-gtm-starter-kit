@@ -1,1 +1,1 @@
-"""territory-routing recipe for gtm-starter-kit."""
+"""territory-routing recipe in the gtm folder of firmable-api-gtm-starter-kit."""

@@ -1,7 +1,7 @@
 {
   "name": "firmable-tech-intelligence",
   "private": true,
-  "description": "Firmable firmable-tech-intelligence TypeScript examples. npm workspaces: the shared client and one package per recipe.",
+  "description": "Firmable Tech Intelligence API TypeScript examples. npm workspaces: the shared client and one package per recipe.",
   "workspaces": [
     "shared/typescript",
     "recipes/*/typescript"

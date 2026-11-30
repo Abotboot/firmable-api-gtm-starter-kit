@@ -1,7 +1,7 @@
 {
   "name": "firmable-ai-adoption",
   "private": true,
-  "description": "Firmable firmable-ai-adoption TypeScript examples. npm workspaces: the shared client and one package per recipe.",
+  "description": "Firmable AI Adoption API TypeScript examples. npm workspaces: the shared client and one package per recipe.",
   "workspaces": [
     "shared/typescript",
     "recipes/*/typescript"

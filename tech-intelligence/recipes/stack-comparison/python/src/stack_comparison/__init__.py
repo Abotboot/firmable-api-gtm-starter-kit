@@ -1,1 +1,1 @@
-"""Stack comparison recipe for firmable-tech-intelligence."""
+"""Stack comparison recipe in the tech-intelligence folder of firmable-api-gtm-starter-kit."""
