@@ -1,6 +1,6 @@
 # firmable-gtm-client (TypeScript)
 
-The shared TypeScript library behind every gtm-starter-kit recipe. It mirrors the Python library module for module and is linked to recipes through npm workspaces. It is not published to npm.
+The shared TypeScript library behind every GTM recipe. It mirrors the Python library module for module and is linked to recipes through npm workspaces. It is not published to npm.
 
 It uses Node's built-in `fetch` with `redirect: "manual"` and `AbortSignal.timeout`, and has no runtime dependencies.
 

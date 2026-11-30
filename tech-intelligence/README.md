@@ -25,7 +25,7 @@ Each example folder has a README with its question, inputs, the endpoints and fi
 Requires Python 3.11 to 3.13 or Node.js 22 or 24.
 
 ```bash
-git clone https://github.com/Firmable/gtm-starter-kit.git && cd gtm-starter-kit/tech-intelligence
+git clone https://github.com/Firmable/firmable-api-gtm-starter-kit.git && cd firmable-api-gtm-starter-kit/tech-intelligence
 
 # Python
 python -m venv .venv && source .venv/bin/activate

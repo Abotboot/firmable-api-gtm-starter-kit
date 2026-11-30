@@ -115,7 +115,7 @@ This code does not schedule itself and does not install a scheduler. To run it o
 
 ```bash
 # Every Monday at 07:00. Copies the new snapshot forward only when the run finished (exit code 0).
-0 7 * * 1 cd /path/to/gtm-starter-kit/gtm/recipes/account-change-monitor && \
+0 7 * * 1 cd /path/to/firmable-api-gtm-starter-kit/gtm/recipes/account-change-monitor && \
   FIRMABLE_API_KEY=fbl_dev_... gtm-account-change-monitor --input accounts.csv --config config.json \
   --out out/$(date +\%F) --live --max-credits 50 && cp out/$(date +\%F)/snapshot.json snapshots/latest.json
 ```

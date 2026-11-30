@@ -1,6 +1,6 @@
 # firmable-gtm-client (Python)
 
-The shared Python library behind every gtm-starter-kit recipe. It is not published to PyPI; recipes install it from this folder.
+The shared Python library behind every GTM recipe. It is not published to PyPI; recipes install it from this folder.
 
 | Module | What it does |
 | - | - |

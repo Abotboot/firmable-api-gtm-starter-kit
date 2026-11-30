@@ -22,8 +22,8 @@ The `decisions`, `tech-intelligence` and `ai-adoption` folders each focus on one
 Requires Python 3.11 to 3.13 or Node.js 22 or 24. Pick a folder and work inside it:
 
 ```bash
-git clone https://github.com/Firmable/gtm-starter-kit.git
-cd gtm-starter-kit/decisions
+git clone https://github.com/Firmable/firmable-api-gtm-starter-kit.git
+cd firmable-api-gtm-starter-kit/decisions
 ```
 
 Then follow that folder's README. Each folder installs on its own, with its own `requirements-dev.txt` and `package.json`.

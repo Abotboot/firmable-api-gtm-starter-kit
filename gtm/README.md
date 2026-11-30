@@ -37,7 +37,7 @@ Each recipe folder has a README with inputs, rules, costs and commands, plus `py
 Requires Python 3.11 to 3.13 or Node.js 22 or 24.
 
 ```bash
-git clone https://github.com/Firmable/gtm-starter-kit.git && cd gtm-starter-kit/gtm
+git clone https://github.com/Firmable/firmable-api-gtm-starter-kit.git && cd firmable-api-gtm-starter-kit/gtm
 
 # Python
 python -m venv .venv && source .venv/bin/activate
