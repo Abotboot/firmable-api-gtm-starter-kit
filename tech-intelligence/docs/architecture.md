@@ -17,7 +17,7 @@ tech-intelligence/
 
 ## Structural choices
 
-- **One lockfile.** TypeScript uses npm workspaces with a single `package-lock.json` at the top of the `tech-intelligence` folder, so the shared client resolves the same way in every recipe from a clean clone. The prompt-level structure placed a lockfile in `shared/typescript`; a root lockfile is what npm workspaces require.
+- **One lockfile.** TypeScript uses npm workspaces with a single `package-lock.json` at the top of the `tech-intelligence` folder, so the shared client resolves the same way in every recipe from a clean clone. npm workspaces require the lockfile at that level.
 - **Editable Python installs.** Each recipe is its own Python package that depends on `firmable-api-client` by name. `requirements-dev.txt` installs them together. Nothing relies on the working directory or `PYTHONPATH`.
 - **No runtime dependencies.** Python uses the standard library. TypeScript uses Node built-ins and needs only `typescript` and `@types/node` to build.
 
