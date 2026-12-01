@@ -14,6 +14,8 @@ const FORMULA_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];
 const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;
 const PHONE = /^\+\d[\d ()]*$/; // +61 412 345 678: digits, spaces and brackets cannot form a formula
 const DOMAIN = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+// Match the combined Python and JavaScript whitespace sets in both readers.
+const CSV_HEADER_PADDING = /^[\s\u001c-\u001f\u0085]+|[\s\u001c-\u001f\u0085]+$/g;
 
 /** Parses CSV the way Python's csv module does with the default dialect. Blank lines are skipped. */
 export function parseCsv(text: string): string[][] {
@@ -92,6 +94,13 @@ export function readRows(path: string, opts: { required?: string[]; anyOf?: stri
     const table = parseCsv(text);
     if (!table.length) throw new InputError(`${name} has no header row.`);
     const header = table[0];
+    const counts = new Map<string, number>();
+    for (const heading of header) {
+      const column = heading.replace(CSV_HEADER_PADDING, "");
+      counts.set(column, (counts.get(column) ?? 0) + 1);
+    }
+    const repeated = [...counts].filter(([, count]) => count > 1).map(([column]) => column);
+    if (repeated.length) throw new InputError(`${name} has repeated column(s): ${repeated.join(", ")}`);
     const missing = required.filter((c) => !header.includes(c));
     if (missing.length) throw new InputError(`${name} is missing column(s): ${missing.join(", ")}`);
     raw = table.slice(1).map((cells) => {

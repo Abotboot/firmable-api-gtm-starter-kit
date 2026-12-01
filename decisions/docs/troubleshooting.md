@@ -5,6 +5,7 @@
 | `error: set FIRMABLE_API_KEY ...` | `--live` without a key in the environment | `export FIRMABLE_API_KEY=fbl_dev_...` |
 | `error: --live needs --max-credits` | Live runs need a credit limit | Add `--max-credits 10` or a limit that suits the plan |
 | Exit code 2 with a list of row problems | The input file has empty required columns, repeated `row_id`s or invalid JSON | Fix the rows listed; every problem is reported at once |
+| Exit code 2 with `has repeated column(s)` | Multiple CSV headers have the same name after trimming whitespace | Rename or remove the repeated columns |
 | `Unknown configuration key(s)` | A typo in the configuration | Compare with `config.example.json` |
 | `Decision tool '...' is not in the current tool list` | The tool was renamed or switched off | Run `curl/requests.sh` or `GET /decisions` to see current tools |
 | The run stops with `Stopped before calling ...` | The next request would pass `--max-credits` | Raise the limit, or reduce rows or checks; results so far are written |

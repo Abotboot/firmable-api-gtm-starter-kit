@@ -17,6 +17,21 @@ test("CSV row ids and order", () => {
   assert.equal(rows[1].name, "Beta");
 });
 
+for (const [header, repeated] of [
+  ["domain,domain", "domain"],
+  ["domain,name, name, domain,domain", "domain, name"],
+  ["domain,\uFEFFdomain", "domain"],
+  ["domain,\u0085domain", "domain"],
+]) {
+  test(`rejects repeated CSV columns: ${header}`, () => {
+    const p = join(tmp(), "in.csv");
+    const row = header.split(",").map(() => "acme.example").join(",");
+    writeFileSync(p, `${header}\n${row}\n`);
+    assert.throws(() => readRows(p, { required: ["domain"] }), (e: Error) =>
+      e instanceof InputError && e.message === `in.csv has repeated column(s): ${repeated}`);
+  });
+}
+
 test("CSV parser handles quotes, embedded newlines and blank lines", () => {
   assert.deepEqual(parseCsv('a,b\r\n"x, ""y""","multi\nline"\n\n1,\n'), [["a", "b"], ['x, "y"', "multi\nline"], ["1", ""]]);
 });

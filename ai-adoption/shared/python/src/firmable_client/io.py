@@ -10,6 +10,7 @@ import csv
 import io as _io
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -19,6 +20,8 @@ _FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 _PLAIN_NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 _PHONE = re.compile(r"^\+\d[\d ()]*$")  # +61 412 345 678: digits, spaces and brackets cannot form a formula
 _DOMAIN = re.compile(r"^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+# Match the combined Python and JavaScript whitespace sets in both readers.
+_CSV_HEADER_PADDING = re.compile(r"^[\s\uFEFF]+|[\s\uFEFF]+$")
 
 
 def read_rows(path: str | Path, *, required: Iterable[str] = (), any_of: Iterable[str] = ()) -> list[dict[str, str]]:
@@ -48,6 +51,10 @@ def read_rows(path: str | Path, *, required: Iterable[str] = (), any_of: Iterabl
         reader = csv.DictReader(_io.StringIO(text, newline=""))
         if not reader.fieldnames:
             raise InputError(f"{p.name} has no header row.")
+        counts = Counter(_CSV_HEADER_PADDING.sub("", column) for column in reader.fieldnames)
+        repeated = [column for column, count in counts.items() if count > 1]
+        if repeated:
+            raise InputError(f"{p.name} has repeated column(s): {', '.join(repeated)}")
         missing = [c for c in required if c not in reader.fieldnames]
         if missing:
             raise InputError(f"{p.name} is missing column(s): {', '.join(missing)}")

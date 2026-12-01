@@ -16,6 +16,21 @@ def test_read_csv_assigns_row_ids_and_keeps_order(tmp_path):
     assert rows[1]["name"] == "Beta"
 
 
+@pytest.mark.parametrize(("header", "repeated"), [
+    ("domain,domain", "domain"),
+    ("domain,name, name, domain,domain", "domain, name"),
+    ("domain,\uFEFFdomain", "domain"),
+    ("domain,\u0085domain", "domain"),
+])
+def test_read_csv_rejects_repeated_columns(tmp_path, header, repeated):
+    p = tmp_path / "in.csv"
+    row = ",".join("acme.example" for _ in header.split(","))
+    p.write_text(f"{header}\n{row}\n", encoding="utf-8")
+    with pytest.raises(InputError) as info:
+        read_rows(p, required=["domain"])
+    assert str(info.value) == f"in.csv has repeated column(s): {repeated}"
+
+
 def test_read_json_rows_object(tmp_path):
     p = tmp_path / "in.json"
     p.write_text(json.dumps({"rows": [{"row_id": "a", "domain": "acme.example"}]}), encoding="utf-8")
